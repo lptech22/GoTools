@@ -2,6 +2,7 @@
 # Installer GoTools untuk Termux
 
 C_OK=$'\033[38;5;42m' C_ERR=$'\033[38;5;196m' C_BLUE=$'\033[38;5;39m'
+C_CMD=$'\033[1;38;5;220m'
 C_DIM=$'\033[2m' C_OFF=$'\033[0m'
 LOG="$HOME/.go_install.log"
 STEP=0 TOTAL=0 PID=""
@@ -81,7 +82,7 @@ main() {
   TOTAL=$(( ${#need[@]} + 3 ))
   [ "${#need[@]}" -gt 0 ] && TOTAL=$((TOTAL + 1))
 
-  printf '\033[?25l\n %sGoTools%s · pemasangan\n\n' "$C_BLUE" "$C_OFF"
+  printf '\033[H\033[2J\033[?25l %sGoTools%s · pemasangan\n\n' "$C_BLUE" "$C_OFF"
 
   if [ "${#need[@]}" -gt 0 ]; then
     step "Memperbarui daftar paket" pkg update -y ||
@@ -104,6 +105,7 @@ main() {
 
   [ "$storage_ok" -eq 1 ] ||
     printf '\n Izin penyimpanan belum aktif. Jalankan: termux-setup-storage\n'
-  printf '\n %s✔ Selesai.%s Ketik: source ~/.bashrc && go\n\n' "$C_OK" "$C_OFF"
+  printf '\n %s✔ Selesai.%s\n   Ketik %sgo%s untuk memulai\n   Ketik %sgo help%s untuk bantuan\n\n' \
+    "$C_OK" "$C_OFF" "$C_CMD" "$C_OFF" "$C_CMD" "$C_OFF"
 }
 main "$@"

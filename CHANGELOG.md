@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.20
+- Perintah `go` dan `go help` diberi warna pada pesan selesai
+
+## 1.19
+- Petunjuk memulai dan bantuan tampil di bawah teks Selesai
+
+## 1.18
+- Tampilan pemasangan lebih bersih
+- Pesan selesai menyertakan `go help`
+
 ## 1.17
 - Perintah `go uninstall`
 - Tombol update kini bertulis "Update"
