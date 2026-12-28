@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16
+- Installer baru: paket dipasang otomatis satu per satu dengan spinner
+- Paket yang sudah ada dilewati
+
 ## 1.15
 - Alias `c` untuk membersihkan layar
 - Pasang lewat satu perintah dari GitHub

@@ -1,6 +1,6 @@
 # go.sh - file manager mini + git untuk Termux (perlu: gum, fzf, git, curl)
 # File ini di-source dari ~/.bashrc, bukan dijalankan langsung.
-GO_VERSION="1.15"
+GO_VERSION="1.16"
 GO_RAW="${GO_RAW:-https://raw.githubusercontent.com/lptech22/GoTools/main}"
 GO_ROOT="$HOME/storage/shared/Acode"
 GO_BM="$HOME/.go_bookmarks"

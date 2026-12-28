@@ -9,7 +9,7 @@ curl -L https://github.com/lptech22/GoTools/raw/main/i | bash
 source ~/.bashrc
 ```
 
-Installer memasang `gum fzf git curl`, meminta izin penyimpanan, menyimpan tools ke `~/.go.sh`, dan menyambungkannya ke `~/.bashrc`.
+Installer otomatis memasang paket yang belum ada (`git curl gum fzf nano ncurses-utils`) satu per satu dengan spinner, meminta izin penyimpanan, menyimpan tools ke `~/.go.sh`, dan menyambungkannya ke `~/.bashrc`. Jika gagal, lihat `~/.go_install.log`.
 
 ## Perintah
 
