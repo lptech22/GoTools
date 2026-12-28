@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.17
+- Perintah `go uninstall`
+- Tombol update kini bertulis "Update"
+
 ## 1.16
 - Installer baru: paket dipasang otomatis satu per satu dengan spinner
 - Paket yang sudah ada dilewati

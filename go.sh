@@ -1,6 +1,6 @@
 # go.sh - file manager mini + git untuk Termux (perlu: gum, fzf, git, curl)
 # File ini di-source dari ~/.bashrc, bukan dijalankan langsung.
-GO_VERSION="1.16"
+GO_VERSION="1.17"
 GO_RAW="${GO_RAW:-https://raw.githubusercontent.com/lptech22/GoTools/main}"
 GO_ROOT="$HOME/storage/shared/Acode"
 GO_BM="$HOME/.go_bookmarks"
@@ -385,7 +385,7 @@ _go_update() {
     notes=$(_go_changelog "$tmp/log")
     [ -n "$notes" ] && printf '%s\n\n' "$notes"
   fi
-  if ! gum confirm --affirmative "Update sekarang" --negative "Nanti" "Pasang v$ver?"; then
+  if ! gum confirm --affirmative "Update" --negative "Nanti" "Pasang v$ver?"; then
     rm -rf -- "$tmp"; return 1
   fi
   _go_install_file "$tmp/go.sh"
@@ -546,6 +546,36 @@ _go_co() {
   _go_info "Cloudflare Pages deploy otomatis sekitar 30-60 detik."
 }
 
+# Hapus GoTools. Paket Termux dan folder proyek tidak disentuh.
+_go_uninstall() {
+  local rc="$HOME/.bashrc" tmp f
+  # baris pemuat go.sh: ". file" / "source file", boleh diawali "[ -f file ] &&"
+  local re='^[[:space:]]*(\[[^]]*\.go\.sh[^]]*\][[:space:]]*&&[[:space:]]*)?(\.|source)[[:space:]]+[^ ;&|]*\.go\.sh["'\'']?[[:space:]]*(#.*)?$'
+  gum confirm --default=false "Uninstall GoTools?" || { _go_info "Dibatalkan"; return 1; }
+
+  if [ -f "$rc" ] && grep -qE "$re" "$rc"; then
+    tmp=$(mktemp) || return 1
+    cp "$rc" "$rc.go-bak" || { rm -f -- "$tmp"; _go_err "Backup .bashrc gagal"; return 1; }
+    grep -vE "$re" "$rc" > "$tmp"
+    [ $? -le 1 ] && cat "$tmp" > "$rc" || { rm -f -- "$tmp"; _go_err "Gagal mengubah .bashrc"; return 1; }
+    rm -f -- "$tmp"
+  fi
+  if gum confirm --default=false "Hapus juga daftar bookmark?"; then rm -f -- "$GO_BM" "$GO_BM.tmp"; fi
+  rm -f -- "$HOME/.go.sh" "$HOME/.go.sh.bak" "$HOME/.go_install.log" ||
+    { _go_err "Gagal menghapus file"; return 1; }
+
+  _go_ok "GoTools sudah dihapus"
+  _go_info "Paket Termux dan folder proyek tetap ada"
+  grep -qE '^[^#]*\.go\.sh([^.]|$)' "$rc" 2>/dev/null &&
+    _go_info "Masih ada baris .go.sh di ~/.bashrc, hapus manual"
+
+  # bersihkan dari sesi terminal ini
+  [ "${BASH_ALIASES[c]:-}" = clear ] && unalias c
+  unset GO_VERSION GO_RAW GO_ROOT GO_BM
+  for f in $(compgen -A function | grep '^_go_'); do unset -f "$f"; done
+  unset -f go
+}
+
 go() {
   if ! command -v gum >/dev/null || ! command -v fzf >/dev/null; then
     echo "Pasang dulu: pkg install gum fzf"; return 1
@@ -560,12 +590,13 @@ go() {
       "go              file manager" "go co [pesan]   commit & push" \
       "go new nama     proyek baru" "go nama         buka proyek/bookmark" \
       "go add nama     bookmark folder ini" "go del nama     hapus bookmark" \
-      "go list         menu bookmark" "go up           update dari GitHub" "go acode | ss | home" "c               bersihkan layar" ;;
+      "go list         menu bookmark" "go up           update dari GitHub" "go acode | ss | home" "c               bersihkan layar" "go uninstall    hapus GoTools" ;;
     acode) cd "$GO_ROOT" ;;
     ss) cd "$HOME/storage/shared" ;;
     home) cd "$HOME" ;;
     co) shift; _go_co "$@" ;;
     up|update) _go_update manual ;;
+    uninstall) _go_uninstall ;;
     new) _go_validname "$2" && mkdir -p -- "$GO_ROOT/$2" && cd -- "$GO_ROOT/$2" && _go_ok "Dibuat: $PWD" ;;
     add) [ -n "$2" ] && _go_bm_add "$2" || _go_info "Pakai: go add nama" ;;
     del)

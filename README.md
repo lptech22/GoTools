@@ -26,6 +26,7 @@ Installer otomatis memasang paket yang belum ada (`git curl gum fzf nano ncurses
 | `go acode` / `go ss` / `go home` | Pindah ke folder Acode / penyimpanan / home |
 | `go help` | Bantuan |
 | `c` | Bersihkan layar |
+| `go uninstall` | Hapus GoTools |
 
 ## Tombol di file manager
 
@@ -52,9 +53,17 @@ git config --global --add safe.directory '*'
 `go co` butuh folder git yang sudah memiliki remote `origin`.
 `safe.directory '*'` mematikan pemeriksaan pemilik folder Git, diperlukan untuk folder di penyimpanan bersama.
 
+## Uninstall
+
+```bash
+go uninstall
+```
+
+Menghapus `~/.go.sh`, cadangannya, log pemasangan, dan baris pemuat di `~/.bashrc` (disalin dulu ke `~/.bashrc.go-bak`). Bookmark hanya dihapus jika kamu setuju. Paket Termux dan folder proyek tidak dihapus.
+
 ## Update
 
-Setiap `go` dibuka, versi terbaru dicek. Jika ada, muncul changelog dengan pilihan **Update sekarang** atau **Nanti**. Tanpa internet, pengecekan dilewati.
+Setiap `go` dibuka, versi terbaru dicek. Jika ada, muncul changelog dengan pilihan **Update** atau **Nanti**. Tanpa internet, pengecekan dilewati.
 
 Versi lama disimpan di `~/.go.sh.bak`. Untuk kembali:
 
