@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.21
+- Tulisan "by lptech" di kanan bawah file manager
+
 ## 1.20
 - Perintah `go` dan `go help` diberi warna pada pesan selesai
 

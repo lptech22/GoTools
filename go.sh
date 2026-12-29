@@ -1,6 +1,6 @@
 # go.sh - file manager mini + git untuk Termux (perlu: gum, fzf, git, curl)
 # File ini di-source dari ~/.bashrc, bukan dijalankan langsung.
-GO_VERSION="1.20"
+GO_VERSION="1.21"
 GO_RAW="${GO_RAW:-https://raw.githubusercontent.com/lptech22/GoTools/main}"
 GO_ROOT="$HOME/storage/shared/Acode"
 GO_BM="$HOME/.go_bookmarks"
@@ -45,6 +45,20 @@ _go_collect() {
     while IFS= read -r p; do
       [ -n "$p" ] && _go_list+=("📄 $p")
     done < <(printf '%s\n' "${files[@]}" | sort -f)
+  fi
+}
+
+# Footer fzf: tombol di kiri, "by lptech" di kanan (turun baris jika layar sempit)
+_go_footer() {
+  local keys="← naik  → buka  Enter aksi  ⌫ hapus" by="by lptech" w gap
+  w=$(( ${COLUMNS:-$(tput cols 2>/dev/null || echo 80)} - 4 ))
+  gap=$(( w - ${#keys} - ${#by} ))
+  if [ "$gap" -ge 2 ]; then
+    printf '%s%*s%s' "$keys" "$gap" '' "$by"
+  else
+    gap=$(( w - ${#by} ))
+    [ "$gap" -ge 0 ] || gap=0
+    printf '%s\n%*s%s' "$keys" "$gap" '' "$by"
   fi
 }
 
@@ -425,7 +439,7 @@ _go_browse() {
     _go_header
     fzf_args=(
       --layout=reverse --height="$fzf_h" --no-clear --no-sort --prompt="Cari: "
-      --footer="← naik  → buka  Enter aksi  ⌫ hapus"
+      --footer="$(_go_footer)"
       --highlight-line --color="fg+:16,bg+:39,hl+:16,pointer:39"
       --expect=left,right,ctrl-p,ctrl-n,ctrl-b,ctrl-t,ctrl-u,del
       --bind 'backward-eof:become(printf "del\n%s\n" {})'
